@@ -1,0 +1,194 @@
+Complexity metrics,週六, 5 12月 2026 11:33:23 CST
+Method,CogC,ev(G),iv(G),v(G)
+"isCellEditable(int, int)",0,n/a,n/a,n/a
+tw.cinema.CinemaApplication.CinemaApplication(),0,1,1,1
+tw.cinema.CinemaApplication.main(String[]),1,1,2,2
+tw.cinema.domain.Catalog.Catalog(),0,1,1,1
+tw.cinema.domain.Catalog.Movie.toString(),0,1,1,1
+tw.cinema.domain.Catalog.Room.seats(),3,1,3,3
+tw.cinema.domain.Catalog.Room.toString(),0,1,1,1
+tw.cinema.domain.Catalog.movie(String),0,1,1,1
+tw.cinema.domain.Catalog.room(String),0,1,1,1
+tw.cinema.domain.CinemaRuleException.CinemaRuleException(String),0,1,1,1
+tw.cinema.domain.CinemaTime.CinemaTime(),0,1,1,1
+tw.cinema.domain.CinemaTime.display(Instant),0,1,1,1
+tw.cinema.domain.CinemaTime.instant(LocalDateTime),0,1,1,1
+tw.cinema.domain.CinemaTime.local(Instant),0,1,1,1
+tw.cinema.domain.CinemaTime.today(Clock),0,1,1,1
+"tw.cinema.domain.DailySales.forDay(LocalDate, List<Order>)",4,1,3,3
+tw.cinema.domain.Order.Status.Status(String),0,1,1,1
+tw.cinema.domain.Order.Status.toString(),0,1,1,1
+"tw.cinema.domain.OrderFilter.OrderFilter(Optional<Status>, Optional<LocalDate>, Optional<LocalDate>)",2,2,3,4
+tw.cinema.domain.OrderFilter.startsBefore(),0,1,1,1
+tw.cinema.domain.OrderFilter.startsOnOrAfter(),0,1,1,1
+tw.cinema.domain.Quote.Quote(List<Ticket>),0,1,1,1
+tw.cinema.domain.Quote.discount(),0,1,1,1
+tw.cinema.domain.Quote.subtotal(),0,1,1,1
+tw.cinema.domain.Quote.total(),0,1,1,1
+"tw.cinema.domain.Showtime.Availability.Availability(Showtime, Set<String>, boolean)",0,1,1,1
+tw.cinema.domain.Showtime.Availability.remaining(),0,1,1,1
+tw.cinema.domain.Showtime.cancellationDeadline(),0,1,1,1
+tw.cinema.domain.Showtime.isOpen(Instant),0,1,1,1
+tw.cinema.domain.Showtime.overlaps(Showtime),1,1,3,3
+"tw.cinema.domain.Ticket.Type.Type(String, int)",0,1,1,1
+tw.cinema.domain.Ticket.Type.basePrice(),0,1,1,1
+tw.cinema.domain.Ticket.Type.toString(),0,1,1,1
+tw.cinema.domain.Ticket.price(),0,1,1,1
+"tw.cinema.service.BookingService.BookingService(CinemaStore, Clock)",0,1,1,1
+"tw.cinema.service.BookingService.book(Showtime, List<Selection>)",0,1,1,1
+"tw.cinema.service.BookingService.book(UUID, List<Selection>)",0,1,1,1
+tw.cinema.service.BookingService.canCancel(Order),1,1,2,2
+tw.cinema.service.BookingService.cancel(UUID),4,3,1,3
+tw.cinema.service.BookingService.copySelections(List<Selection>),1,1,2,2
+"tw.cinema.service.BookingService.createOrder(Writer, Showtime, List<Selection>)",0,1,1,1
+tw.cinema.service.BookingService.dailySales(LocalDate),0,1,1,1
+"tw.cinema.service.BookingService.findOrder(Reader, UUID)",0,1,1,1
+tw.cinema.service.BookingService.order(UUID),0,1,1,1
+tw.cinema.service.BookingService.orders(Optional<Status>),0,1,1,1
+tw.cinema.service.BookingService.orders(OrderFilter),0,1,1,1
+"tw.cinema.service.BookingService.quote(Showtime, List<Selection>)",0,1,1,1
+"tw.cinema.service.BookingService.quote(UUID, List<Selection>)",0,1,1,1
+"tw.cinema.service.BookingService.requireCurrent(Reader, Showtime)",1,2,1,2
+"tw.cinema.service.BookingService.validateAndPrice(Reader, Showtime, List<Selection>, Instant)",13,8,5,10
+tw.cinema.service.DemoSchedule.DemoSchedule(),0,1,1,1
+"tw.cinema.service.DemoSchedule.add(Writer, String, String, LocalDateTime)",1,1,2,2
+"tw.cinema.service.DemoSchedule.initialize(CinemaStore, Clock)",2,2,1,2
+tw.cinema.service.Pricing.Pricing(),0,1,1,1
+"tw.cinema.service.Pricing.quote(Showtime, List<Selection>)",3,1,2,3
+tw.cinema.service.SeatRecommendation.SeatRecommendation(),0,1,1,1
+"tw.cinema.service.SeatRecommendation.find(Availability, int)",3,3,1,4
+"tw.cinema.service.SeatRecommendation.groups(Room, List<String>, Set<String>, int)",6,1,4,4
+"tw.cinema.service.ShowtimeService.ShowtimeService(CinemaStore, Clock)",0,1,1,1
+tw.cinema.service.ShowtimeService.availability(UUID),0,1,1,1
+"tw.cinema.service.ShowtimeService.find(Reader, UUID)",0,1,1,1
+"tw.cinema.service.ShowtimeService.recommend(Availability, int)",0,1,1,1
+tw.cinema.service.ShowtimeService.remove(UUID),0,1,1,1
+"tw.cinema.service.ShowtimeService.requireEditable(Reader, UUID)",2,3,1,3
+"tw.cinema.service.ShowtimeService.reschedule(UUID, String, String, LocalDateTime)",0,1,1,1
+"tw.cinema.service.ShowtimeService.schedule(String, String, LocalDateTime)",0,1,1,1
+"tw.cinema.service.ShowtimeService.screening(UUID, String, String, LocalDateTime)",2,2,2,3
+"tw.cinema.service.ShowtimeService.search(LocalDate, Optional<String>, boolean)",3,1,4,4
+"tw.cinema.service.ShowtimeService.verifySchedule(Reader, Showtime)",2,3,1,3
+tw.cinema.storage.SqliteCinemaStore.SqliteCinemaStore(Path),0,1,1,1
+"tw.cinema.storage.SqliteCinemaStore.read(Function<Reader, T>)",0,1,1,1
+"tw.cinema.storage.SqliteCinemaStore.transaction(TransactionMode, Function<SqliteSession, T>)",4,1,3,4
+"tw.cinema.storage.SqliteCinemaStore.write(Function<Writer, T>)",0,1,1,1
+tw.cinema.storage.SqliteSession.SqliteSession(Connection),0,1,1,1
+tw.cinema.storage.SqliteSession.addOrder(Order),1,1,2,2
+tw.cinema.storage.SqliteSession.addShowtime(Showtime),0,1,1,1
+tw.cinema.storage.SqliteSession.cancelOrder(UUID),0,1,1,1
+tw.cinema.storage.SqliteSession.deleteShowtime(UUID),0,1,1,1
+tw.cinema.storage.SqliteSession.hasOrders(UUID),0,1,1,1
+tw.cinema.storage.SqliteSession.initializeSchema(),0,1,1,1
+tw.cinema.storage.SqliteSession.mapOrder(ResultSet),0,1,1,1
+tw.cinema.storage.SqliteSession.mapShowtime(ResultSet),0,1,1,1
+tw.cinema.storage.SqliteSession.order(UUID),0,1,1,1
+tw.cinema.storage.SqliteSession.orders(OrderFilter),1,1,2,2
+"tw.cinema.storage.SqliteSession.prepare(String, Object...)",4,1,4,4
+"tw.cinema.storage.SqliteSession.query(String, RowMapper<T>, Object...)",2,1,2,3
+tw.cinema.storage.SqliteSession.roomShowtimes(String),0,1,1,1
+tw.cinema.storage.SqliteSession.showtime(UUID),0,1,1,1
+"tw.cinema.storage.SqliteSession.showtimes(Instant, Instant)",0,1,1,1
+tw.cinema.storage.SqliteSession.soldSeats(UUID),0,1,1,1
+"tw.cinema.storage.SqliteSession.update(String, Object...)",1,1,1,2
+tw.cinema.storage.SqliteSession.updateShowtime(Showtime),0,1,1,1
+tw.cinema.storage.StorageException.StorageException(SQLException),0,1,1,1
+"tw.cinema.ui.BookingPanel.BookingPanel(BookingService, ShowtimeService, Consumer<Order>)",0,1,1,1
+tw.cinema.ui.BookingPanel.calculate(),0,1,1,1
+tw.cinema.ui.BookingPanel.confirmOrder(Consumer<Order>),0,1,1,1
+tw.cinema.ui.BookingPanel.invalidateQuote(),0,1,1,1
+tw.cinema.ui.BookingPanel.open(Availability),4,1,5,5
+tw.cinema.ui.BookingPanel.recommend(ShowtimeService),1,1,2,2
+tw.cinema.ui.BookingPanel.selections(),0,1,1,1
+"tw.cinema.ui.BookingPanel.toggle(String, JToggleButton)",4,3,3,3
+tw.cinema.ui.CinemaWindow.CinemaWindow(),0,1,1,1
+"tw.cinema.ui.CinemaWindow.confirm(JFrame, String, String)",0,1,1,1
+"tw.cinema.ui.CinemaWindow.content(ShowtimeService, BookingService, Clock, Predicate<Order>, Predicate<Showtime>)",3,1,3,3
+"tw.cinema.ui.CinemaWindow.show(ShowtimeService, BookingService, Clock)",0,1,1,1
+"tw.cinema.ui.OrdersPanel.OrdersPanel(BookingService, LocalDate, Predicate<Order>)",4,1,4,4
+tw.cinema.ui.OrdersPanel.cancelSelected(Predicate<Order>),1,1,2,2
+tw.cinema.ui.OrdersPanel.clearDetails(),0,1,1,1
+tw.cinema.ui.OrdersPanel.findById(),0,1,1,1
+tw.cinema.ui.OrdersPanel.loadList(),1,1,2,2
+tw.cinema.ui.OrdersPanel.orderFilter(),1,1,2,2
+tw.cinema.ui.OrdersPanel.parseOptionalDate(JTextField),1,1,2,2
+tw.cinema.ui.OrdersPanel.refresh(),0,1,1,1
+tw.cinema.ui.OrdersPanel.select(Order),0,1,1,1
+tw.cinema.ui.OrdersPanel.showBooked(Order),0,1,1,1
+"tw.cinema.ui.SalesSummaryPanel.SalesSummaryPanel(BookingService, LocalDate)",0,1,1,1
+tw.cinema.ui.SalesSummaryPanel.describe(DailySales),0,1,1,1
+tw.cinema.ui.SalesSummaryPanel.invalidate(),0,1,1,1
+tw.cinema.ui.SalesSummaryPanel.refresh(BookingService),0,1,1,1
+"tw.cinema.ui.ShowtimesPanel.ShowtimesPanel(ShowtimeService, LocalDate, Consumer<Availability>, Predicate<Showtime>)",3,1,3,3
+tw.cinema.ui.ShowtimesPanel.addShowtime(),0,1,1,1
+tw.cinema.ui.ShowtimesPanel.changeShowtime(),0,1,1,1
+tw.cinema.ui.ShowtimesPanel.loadForm(Showtime),0,1,1,1
+tw.cinema.ui.ShowtimesPanel.loadResults(),6,1,5,6
+tw.cinema.ui.ShowtimesPanel.refresh(),0,1,1,1
+tw.cinema.ui.ShowtimesPanel.removeShowtime(Predicate<Showtime>),1,1,2,2
+tw.cinema.ui.ShowtimesPanel.selectedMovie(),0,1,1,1
+tw.cinema.ui.ShowtimesPanel.selectedRoom(),0,1,1,1
+tw.cinema.ui.ShowtimesPanel.selectedShow(),1,2,1,2
+tw.cinema.ui.ShowtimesPanel.showUpdatedDate(Showtime),0,1,1,1
+tw.cinema.ui.Ui.Ui(),0,1,1,1
+"tw.cinema.ui.Ui.action(JLabel, Runnable)",1,1,2,2
+tw.cinema.ui.Ui.bar(),0,1,1,1
+tw.cinema.ui.Ui.date(String),1,1,1,2
+tw.cinema.ui.Ui.dateTime(String),1,1,1,2
+tw.cinema.ui.Ui.heading(String),0,1,1,1
+"tw.cinema.ui.Ui.message(JLabel, String)",0,1,1,1
+tw.cinema.ui.Ui.money(int),0,1,1,1
+tw.cinema.ui.Ui.orderId(String),2,2,1,3
+tw.cinema.ui.Ui.page(),0,1,1,1
+tw.cinema.ui.Ui.prices(Quote),1,1,2,2
+tw.cinema.ui.Ui.receipt(Order),0,1,1,1
+tw.cinema.ui.Ui.rows(JTable),0,1,1,1
+tw.cinema.ui.Ui.scroll(Component),1,1,2,2
+tw.cinema.ui.Ui.table(String...),0,1,1,1
+
+Class,OCavg,OCmax,WMC
+tw.cinema.CinemaApplication,1.00,1,2
+tw.cinema.domain.Catalog,1.00,1,3
+tw.cinema.domain.Catalog.Movie,1.00,1,1
+tw.cinema.domain.Catalog.Room,2.00,3,4
+tw.cinema.domain.CinemaRuleException,1.00,1,1
+tw.cinema.domain.CinemaTime,1.00,1,5
+tw.cinema.domain.DailySales,3.00,3,3
+tw.cinema.domain.Order,n/a,n/a,0
+tw.cinema.domain.Order.Status,1.00,1,2
+tw.cinema.domain.OrderFilter,1.33,2,4
+tw.cinema.domain.Quote,1.00,1,4
+tw.cinema.domain.Showtime,1.00,1,3
+tw.cinema.domain.Showtime.Availability,1.00,1,2
+tw.cinema.domain.Ticket,1.00,1,1
+tw.cinema.domain.Ticket.Selection,n/a,n/a,0
+tw.cinema.domain.Ticket.Type,1.00,1,3
+tw.cinema.service.BookingService,1.69,8,27
+tw.cinema.service.DemoSchedule,1.67,2,5
+tw.cinema.service.Pricing,1.50,2,3
+tw.cinema.service.SeatRecommendation,2.67,4,8
+tw.cinema.service.SeatRecommendation.Group,n/a,n/a,0
+tw.cinema.service.ShowtimeService,1.45,3,16
+tw.cinema.storage.SqliteCinemaStore,1.00,1,4
+tw.cinema.storage.SqliteSession,1.21,2,23
+tw.cinema.storage.StorageException,1.00,1,1
+tw.cinema.ui.BookingPanel,1.62,3,13
+tw.cinema.ui.CinemaWindow,1.50,3,6
+tw.cinema.ui.OrdersPanel,1.60,3,16
+tw.cinema.ui.SalesSummaryPanel,1.00,1,4
+tw.cinema.ui.ShowtimesPanel,1.73,6,19
+tw.cinema.ui.Ui,1.19,2,19
+
+Package,v(G)avg,v(G)tot
+tw.cinema,1.50,3
+tw.cinema.domain,1.29,40
+tw.cinema.service,1.94,68
+tw.cinema.storage,1.46,35
+tw.cinema.ui,1.62,84
+
+Module,v(G)avg,v(G)tot
+cinema-booking,1.60,230
+
+Project,v(G)avg,v(G)tot
+project,1.60,230
+
