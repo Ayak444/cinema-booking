@@ -50,7 +50,7 @@ public final class ShowtimeService {
         });
     }
 
-    private static Showtime screening(UUID id, String movieId, String roomId, LocalDateTime startTime) {
+    static Showtime screening(UUID id, String movieId, String roomId, LocalDateTime startTime) {
         var movie = Catalog.movie(movieId);
         var room = Catalog.room(roomId);
         if (startTime.getSecond() != 0 || startTime.getNano() != 0) {

@@ -42,6 +42,7 @@ final class SqliteSession implements CinemaStore.Writer {
                     ends_at INTEGER NOT NULL CHECK (ends_at > starts_at)
                 )
                 """);
+        update("CREATE TABLE IF NOT EXISTS schedule_imports (name TEXT PRIMARY KEY)");
         update("CREATE INDEX IF NOT EXISTS showtime_start ON showtimes(starts_at, id)");
         update("CREATE INDEX IF NOT EXISTS showtime_room ON showtimes(room_id)");
         update("""
@@ -191,9 +192,14 @@ final class SqliteSession implements CinemaStore.Writer {
                 Order.Status.valueOf(row.getString("status")), new Quote(tickets));
     }
 
-    private void update(String sql, Object... values) {
+    @Override
+    public boolean beginScheduleImport(String name) {
+        return update("INSERT OR IGNORE INTO schedule_imports(name) VALUES (?)", name) == 1;
+    }
+
+    private int update(String sql, Object... values) {
         try (var statement = prepare(sql, values)) {
-            statement.executeUpdate();
+            return statement.executeUpdate();
         } catch (SQLException failure) {
             throw new StorageException(failure);
         }

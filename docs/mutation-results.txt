@@ -1,0 +1,7 @@
+control: 44 tests, 0 failed, 0 skipped
+M1: 44 tests, 1 failed, 0 skipped
+   appliesPriceDecisionTable(String, Type, int, int, int)[2] org.opentest4j.AssertionFailedError expected: <0> but was: <30>
+M2: 44 tests, 1 failed, 0 skipped
+   acceptsValidSeatCount(int)[3] tw.cinema.domain.CinemaRuleException 每筆訂單限選 1 至 6 個座位。
+M3: 44 tests, 1 failed, 0 skipped
+   cancelAtOrBeforeDeadlineReleasesAllSeatsAndRetainsReceipt(long)[2] tw.cinema.domain.CinemaRuleException 距離開演不足 30 分鐘，無法取消。

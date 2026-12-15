@@ -55,7 +55,7 @@ class ShowtimeServiceTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"M9,H1", "M1,H9"})
+    @CsvSource({"M99,H1", "M1,H9"})
     void rejectsUnknownCatalogEntries(String movie, String room) {
         assertThrows(CinemaRuleException.class, () -> service.schedule(movie, room, day.atTime(15, 0)));
     }
@@ -165,5 +165,48 @@ class ShowtimeServiceTest {
         service.schedule("M2", "H1", day.atTime(23, 45));
         DemoSchedule.initialize(store, clock);
         assertEquals(3, service.search(day.plusDays(1), Optional.empty(), true).size());
+    }
+
+    @Test
+    void winterProgramRunsEveryDayThroughDecember31WithoutRoomConflicts() {
+        var first = LocalDate.of(2026, 12, 15);
+        var winter = Clock.fixed(CinemaTime.instant(first.atStartOfDay()), CinemaTime.ZONE);
+        DemoSchedule.initialize(store, winter);
+        for (int i = 0; i < 17; i++) {
+            var date = first.plusDays(i);
+            var shows = service.search(date, Optional.empty(), true);
+            assertEquals(9, shows.size(), date.toString());
+            assertEquals(9, shows.stream().map(s -> s.showtime().movieId()).distinct().count());
+            for (var current : shows) {
+                var show = current.showtime();
+                assertEquals(1, shows.stream().filter(s -> show.overlaps(s.showtime())).count());
+                assertEquals(date, CinemaTime.local(show.end()).toLocalDate());
+            }
+        }
+        assertTrue(service.search(first.plusDays(17), Optional.empty(), false).isEmpty());
+        var firstSlot = service.search(first, Optional.of("M4"), true).get(0).showtime();
+        var nextSlot = service.search(first.plusDays(1), Optional.of("M4"), true).get(0).showtime();
+        assertNotEquals(CinemaTime.local(firstSlot.start()).toLocalTime(),
+                CinemaTime.local(nextSlot.start()).toLocalTime());
+    }
+
+    @Test
+    void newYearsEveSkipsStartedShowsAndDoesNotSeedJanuary() {
+        var last = LocalDate.of(2026, 12, 31);
+        var evening = Clock.fixed(CinemaTime.instant(last.atTime(19, 0)), CinemaTime.ZONE);
+        DemoSchedule.initialize(store, evening);
+        var shows = service.search(last, Optional.empty(), false);
+        assertEquals(1, shows.size());
+        assertEquals(last.atTime(21, 20), CinemaTime.local(shows.get(0).showtime().start()));
+        assertTrue(service.search(last.plusDays(1), Optional.empty(), false).isEmpty());
+    }
+
+    @Test
+    void outsideWinterProgramKeepsRegularDemoAndRespectsExistingSchedules() {
+        var january = LocalDate.of(2027, 1, 1);
+        var nextYear = Clock.fixed(CinemaTime.instant(january.atStartOfDay()), CinemaTime.ZONE);
+        DemoSchedule.initialize(store, nextYear);
+        assertEquals(3, service.search(january.plusDays(1), Optional.empty(), true).size());
+        assertTrue(service.search(january.plusDays(2), Optional.empty(), true).isEmpty());
     }
 }

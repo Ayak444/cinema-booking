@@ -10,6 +10,7 @@ import tw.cinema.domain.Quote;
 import tw.cinema.domain.Showtime;
 import tw.cinema.domain.Ticket;
 import tw.cinema.service.BookingService;
+import tw.cinema.service.DemoSchedule;
 import tw.cinema.service.ShowtimeService;
 
 import java.nio.file.Path;
@@ -156,5 +157,25 @@ class SqliteCinemaStoreTest {
 
     private static Ticket.Selection adult(String seat) {
         return new Ticket.Selection(seat, Ticket.Type.ADULT);
+    }
+
+    @Test
+    void winterImportPreservesSoldShowsAndDoesNotRestoreWithdrawalsOnRestart() {
+        var date = start.toLocalDate().withDayOfMonth(25);
+        var winter = Clock.fixed(CinemaTime.instant(date.atStartOfDay()), CinemaTime.ZONE);
+        var custom = showtimes.schedule("M8", "H1", date.atTime(10, 35));
+        var order = booking.book(custom.id(), List.of(adult("A1")));
+        DemoSchedule.initialize(store, winter);
+        assertEquals(9, showtimes.search(date, Optional.empty(), false).size());
+        assertTrue(showtimes.search(date, Optional.of("M1"), false).isEmpty());
+        assertEquals(order, booking.order(order.id()));
+        assertEquals(Set.of("A1"), showtimes.availability(custom.id()).sold());
+        var removed = showtimes.search(date, Optional.of("M7"), true).get(0).showtime();
+        showtimes.remove(removed.id());
+        var reopened = new SqliteCinemaStore(file);
+        DemoSchedule.initialize(reopened, winter);
+        assertEquals(8, new ShowtimeService(reopened, winter).search(date, Optional.empty(), false).size());
+        assertTrue(reopened.read(session -> session.showtime(removed.id())).isEmpty());
+        assertEquals(order, new BookingService(reopened, winter).order(order.id()));
     }
 }

@@ -33,6 +33,9 @@ public interface CinemaStore {
     }
 
     interface Writer extends Reader {
+        /** Claim a schedule once, in the same transaction as its screenings. */
+        boolean beginScheduleImport(String name);
+
         void addShowtime(Showtime showtime);
 
         void updateShowtime(Showtime showtime);

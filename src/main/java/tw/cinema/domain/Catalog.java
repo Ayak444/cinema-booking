@@ -31,7 +31,13 @@ public final class Catalog {
     public static final List<Movie> MOVIES = List.of(
             new Movie("M1", "海岸以北", 110),
             new Movie("M2", "時間之外", 125),
-            new Movie("M3", "夏日回信", 95));
+            new Movie("M3", "夏日回信", 95),
+            new Movie("M4", "霧林深處", 108),
+            new Movie("M5", "雪國慢車", 116),
+            new Movie("M6", "夜雨未央", 102),
+            new Movie("M7", "星光彼岸", 119),
+            new Movie("M8", "第七頁", 98),
+            new Movie("M9", "潮汐之間", 112));
     public static final List<Room> ROOMS = List.of(
             new Room("H1", "一號廳", 5, 10),
             new Room("H2", "二號廳", 4, 8));

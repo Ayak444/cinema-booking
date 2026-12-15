@@ -7,6 +7,7 @@ import tw.cinema.storage.CinemaStore;
 
 import java.time.Instant;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +18,13 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 final class MemoryStore implements CinemaStore, CinemaStore.Writer {
+    private final Set<String> imports = new HashSet<>();
+
+    @Override
+    public boolean beginScheduleImport(String name) {
+        return imports.add(name);
+    }
+
     private final Map<UUID, Showtime> showtimes = new LinkedHashMap<>();
     private final Map<UUID, Order> orders = new LinkedHashMap<>();
 

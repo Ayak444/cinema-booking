@@ -16,6 +16,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -40,6 +41,10 @@ public final class BookingService {
         var choices = copySelections(selections);
         return store.read(session -> validateAndPrice(session, requireCurrent(session, expected), choices,
                 clock.instant()));
+    }
+
+    public Map<Ticket.Type, Integer> seatPrices(Showtime showtime) {
+        return Pricing.seatPrices(showtime);
     }
 
     public Order book(UUID showtimeId, List<Ticket.Selection> selections) {

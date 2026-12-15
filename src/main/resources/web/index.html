@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f0d">
+  <meta name="description" content="映間影城線上訂票。查看場次、選擇座位與票種，完成訂票。">
+  <link rel="icon" href="/images/ticket.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+  <title>映間影城 — 電影場次與訂票</title>
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#movies" aria-label="映間影城首頁">
+        <img src="/images/ticket.svg" width="40" height="40" alt="">
+        <span><strong>映間影城</strong><small>LUMINA CINEMA</small></span>
+      </a>
+      <nav class="top-nav" aria-label="主要導覽">
+        <a href="#movies" data-page="movies" aria-current="page">電影場次</a>
+        <a href="#orders" data-page="orders">查詢訂單</a>
+      </nav>
+      <a class="manager-link" href="#manage" data-page="manage"><span class="manager-icon" aria-hidden="true"></span>影城管理</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="movies-page" aria-label="電影場次">
+      <section class="hero" aria-labelledby="featured-title">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="gold-rule"></span>焦點電影</p>
+          <h1 id="featured-title">時間之外</h1>
+          <p class="hero-subtitle" lang="en">BEYOND TIME</p>
+          <p class="hero-description">一名時鐘修復師闖入停滯的城市，在消失的一分鐘裡，尋找偏離軌道的人生。</p>
+          <a class="button primary hero-button" href="#showings">查看放映場次</a>
+        </div>
+        <p class="hero-meta">科幻懸疑<span></span>125 分鐘</p>
+      </section>
+
+      <section class="showings" id="showings" aria-labelledby="showings-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">NOW SHOWING</p><h2 id="showings-title" tabindex="-1">現正熱映</h2></div>
+          <label class="date-control"><span class="calendar-icon" aria-hidden="true"></span><span>選擇日期</span>
+            <input id="browse-date" type="date" aria-label="選擇放映日期">
+          </label>
+        </div>
+        <div class="week-picker">
+          <button type="button" class="week-button" data-week="-1" aria-label="上一週" title="上一週">‹</button>
+          <div class="date-strip" id="date-strip" aria-label="放映日期"></div>
+          <button type="button" class="week-button" data-week="1" aria-label="下一週" title="下一週">›</button>
+        </div>
+        <div class="showing-line">
+          <p id="showing-count" aria-live="polite"></p>
+          <div class="showing-filters">
+            <select id="movie-filter" aria-label="篩選電影"><option value="">所有電影</option></select>
+            <label class="toggle-label"><input type="checkbox" id="bookable-only"><span>只顯示可訂場次</span></label>
+          </div>
+        </div>
+        <div class="movie-grid" id="movie-grid"><p class="empty-state">正在載入放映場次…</p></div>
+      </section>
+    </section>
+
+    <section id="orders-page" class="subpage" aria-labelledby="orders-title" hidden>
+      <div class="subpage-heading"><p class="eyebrow">YOUR BOOKING</p><h1 id="orders-title" tabindex="-1">查詢訂單</h1><p>輸入訂票成功時取得的完整訂單編號，即可查看票券或取消訂單。</p></div>
+      <form id="lookup-form" class="surface lookup-form">
+        <label for="order-id">訂單編號</label>
+        <div class="lookup-controls">
+          <input id="order-id" name="id" type="text" placeholder="輸入完整訂單編號" required autocapitalize="off" spellcheck="false" autocomplete="off">
+          <button class="button primary">查詢訂單</button>
+        </div>
+        <p id="lookup-error" class="feedback error" role="alert"></p>
+      </form>
+      <div id="order-result" class="order-result" aria-live="polite"></div>
+    </section>
+
+    <section id="manage-page" class="subpage" aria-labelledby="manage-title" hidden>
+      <div class="subpage-heading"><p class="eyebrow">CINEMA OPERATIONS</p><h1 id="manage-title" tabindex="-1">影城管理</h1><p>新增或調整場次，查閱訂單和每日售票統計。</p></div>
+      <div class="segmented" aria-label="管理功能">
+        <button type="button" class="button" data-manage="schedule" aria-pressed="true" aria-controls="schedule-pane">場次排程</button>
+        <button type="button" class="button" data-manage="orders" aria-pressed="false" aria-controls="manager-orders-pane">訂單列表</button>
+        <button type="button" class="button" data-manage="sales" aria-pressed="false" aria-controls="sales-pane">銷售日報</button>
+      </div>
+      <section id="schedule-pane" class="manage-layout" aria-label="場次排程">
+        <form id="schedule-editor" class="surface stack">
+          <h2 id="editor-title">新增場次</h2>
+          <label>電影<select name="movieId" required></select></label>
+          <label>影廳<select name="roomId" required></select></label>
+          <label>開演日時（臺北時間）<input name="start" type="datetime-local" required></label>
+          <div class="form-actions">
+            <button class="button primary" id="schedule-submit">新增場次</button>
+            <button class="button secondary" id="stop-editing" type="button" hidden>取消編輯</button>
+          </div>
+          <p id="schedule-feedback" class="feedback" role="status"></p>
+        </form>
+        <div class="surface stack">
+          <div class="pane-heading"><h2>放映場次</h2><label>放映日期<input id="schedule-date" type="date" required></label></div>
+          <p id="schedule-list-feedback" class="feedback" role="status"></p>
+          <div id="schedule-list"></div>
+        </div>
+      </section>
+      <section id="manager-orders-pane" class="surface stack" aria-label="訂單列表" hidden>
+        <h2>訂單列表</h2>
+        <form id="order-filters" class="inline-form">
+          <label>放映起日<input type="date" name="from"></label>
+          <label>放映迄日<input type="date" name="through"></label>
+          <label>訂單狀態<select name="status"><option value="">所有狀態</option><option value="CONFIRMED">已確認</option><option value="CANCELLED">已取消</option></select></label>
+          <button class="button primary">查詢</button>
+        </form>
+        <p id="manager-orders-feedback" class="feedback error" role="alert"></p>
+        <div id="manager-orders"></div>
+      </section>
+      <section id="sales-pane" class="surface stack" aria-label="銷售日報" hidden>
+        <div class="pane-heading"><h2>銷售日報</h2><label>放映日期<input id="sales-date" type="date" required></label></div>
+        <p id="sales-feedback" class="feedback error" role="alert"></p>
+        <div id="sales-result" class="sales-grid" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span>映間影城 <span class="footer-wordmark">LUMINA CINEMA</span></span><span>所有場次以臺北時間為準</span></div>
+  </footer>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-inner">
+      <div class="dialog-heading">
+        <div><p id="booking-step" class="eyebrow">線上訂票</p><h2 id="booking-title" tabindex="-1">選擇座位</h2><p id="booking-show"></p></div>
+        <button class="icon-button" id="close-booking" type="button" aria-label="關閉訂票"><span aria-hidden="true">×</span></button>
+      </div>
+      <div id="booking-body"></div>
+    </div>
+  </dialog>
+  <noscript><div class="wrap empty-state">請啟用 JavaScript 以查詢場次與訂票。</div></noscript>
+</body>
+</html>
